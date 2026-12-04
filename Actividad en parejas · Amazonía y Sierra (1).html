@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actividad en parejas · Amazonía y Sierra · BIOEXPLORA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--selva:#145A42;--esm:#20A879;--turq:#24B8B0;--oro:#F4C542;--coral:#FF795E;--azul:#173B59;--bg:#F7F5E9;--card:#fff;--txt:#173B59;--mut:#4d6577;--line:#cfd8c8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2230;--card:#173B59;--txt:#F7F5E9;--mut:#b9cad4;--line:#2b5575;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e2230;--card:#173B59;--txt:#F7F5E9;--mut:#b9cad4;--line:#2b5575;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.55 Nunito,sans-serif}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:800;line-height:1.2;margin:0 0 8px}h1{font-size:clamp(24px,5vw,36px)}h2{font-size:20px;color:var(--esm)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--selva);color:#F7F5E9;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.top b{font:800 17px Poppins;margin-right:auto}.top b span{color:var(--turq)}.top .nt{background:var(--oro);color:#1b1b1b;border-radius:12px;padding:2px 12px;font:800 15px Poppins}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:18px 0;box-shadow:0 6px 18px #0000001a}
+label{font-weight:700;display:block;margin:8px 0 2px}
+input[type=text],input[type=date],input[type=url],input[type=number],textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt);font:inherit;padding:8px 10px;min-height:46px}
+textarea{resize:vertical}
+.g2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.hint{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{border:1px solid var(--line);padding:6px;vertical-align:top;font-size:14px}th{background:var(--selva);color:#fff;text-align:left}
+td textarea{min-height:90px;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{font:700 12px Nunito;padding:3px 10px;border-radius:20px;border:2px solid var(--line);color:var(--mut)}.chip.on{background:var(--esm);border-color:var(--esm);color:#fff}
+.btn{font:800 15px Poppins;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--esm);color:#fff;cursor:pointer}.btn.g{background:var(--oro);color:#1b1b1b}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.nota{text-align:center;border:3px solid var(--selva);border-radius:20px;padding:14px;margin-top:12px}.nota big{font:800 52px Poppins;color:var(--esm)}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+.ok{color:var(--esm);font-weight:700}.bad{color:var(--coral);font-weight:700}
+.ics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:10px 0}
+.ip{border-radius:18px;padding:12px;color:#fff}.ip.s{background:linear-gradient(135deg,#173B59,#24B8B0)}.ip.a{background:linear-gradient(135deg,#145A42,#20A879)}
+.ip h3{color:#fff;margin:0 0 6px;font-size:16px}.ib{display:flex;gap:6px;flex-wrap:wrap}
+.ib button{width:64px;min-height:64px;border-radius:16px;border:2px solid #ffffff88;background:#ffffff26;color:#fff;font:700 10px Nunito;cursor:pointer;padding:4px}.ib button span{display:block;font-size:28px;line-height:1.1}
+.ib button:hover,.ib button.on{background:var(--oro);color:#1b1b1b}.fact{min-height:44px;margin-top:8px;font-size:14px;background:#00000033;border-radius:10px;padding:8px}
+#rep{display:none;max-width:900px;margin:0 auto;padding:16px;background:#fff;color:#173B59}
+#rep h2{color:#145A42;font-size:16px;border-bottom:2px solid #20A879;margin:14px 0 6px}#rep td,#rep th{border:1px solid #173B59;padding:5px;font-size:12px;vertical-align:top}#rep th{background:#145A42;color:#fff}
+#rep .pre{white-space:pre-wrap;font-size:13px}#rep .hd{border:3px solid #145A42;border-radius:12px;padding:10px;margin-bottom:8px}#rep .nb{border:3px solid #145A42;border-radius:12px;padding:10px;text-align:center;margin-top:12px;font-size:20px;font-weight:800}
+@page{size:A4;margin:22mm 14mm 14mm}
+@media print{body>.top,body>main{display:none!important}#rep{display:block!important;padding:0}#rep .noprint{display:none}#rep .run{display:block!important;position:fixed;top:0;left:0;right:0;border-bottom:2px solid #145A42;background:#fff;font-size:12px;padding:3px 0}#rep table,#rep .nb,#rep .hd{break-inside:avoid}}
+#rep .run{display:none}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top"><b>BIO<span>EXPLORA</span></b><span id="tn">Estudiantes: —</span><span class="nt" id="tnota">Nota: 0,0 / 10</span></div>
+<main>
+<h1>Amazonía y Sierra del Ecuador</h1>
+<p>Actividad en parejas. Fuente: UNICEF Ecuador (2025), <a href="https://www.unicef.org/ecuador/media/17246/file/Cuadernillo-Biodiversidad%20y%20Cambio%20Clim%C3%A1tico%20en%20Ecuador.pdf" target="_blank" rel="noopener">Biodiversidad y cambio climático en el Ecuador</a>, pp. 15–37. Lee en especial Sierra (pp. 24–27), Amazonía (pp. 28–31) y la introducción de Biodiversidad en el Ecuador (pp. 15–18). Tus respuestas se guardan solas en este navegador.</p>
+
+<section class="sec"><h2>0. Encabezado de trabajo en parejas</h2><div class="g2">
+<div><label for="n1">Estudiante 1 (nombre y apellido)</label><input type="text" id="n1" autocomplete="name"></div>
+<div><label for="n2">Estudiante 2 (nombre y apellido)</label><input type="text" id="n2"></div>
+<div><label for="cur">Curso / Paralelo</label><input type="text" id="cur"></div>
+<div><label for="fec">Fecha</label><input type="date" id="fec"></div></div></section>
+
+<section class="sec"><h2>1. Cuadro comparativo (3,0 pts)</h2><p class="hint">Completa cada celda con datos del cuadernillo, de forma clara y concisa. Anota la página entre paréntesis.</p>
+<div class="ics">
+<div class="ip s"><h3>🏔️ Sierra · íconos del Ecuador</h3><div class="ib" data-f="s"></div><div class="fact" id="fs">Toca un ícono para leer un dato del cuadernillo.</div></div>
+<div class="ip a"><h3>🌳 Amazonía · íconos del Ecuador</h3><div class="ib" data-f="a"></div><div class="fact" id="fa">Toca un ícono para leer un dato del cuadernillo.</div></div></div>
+<div class="scroll"><table><tr><th>Criterio</th><th>🌳 Amazonía (pp. 28–31)</th><th>🏔️ Sierra (pp. 24–27)</th></tr><tbody id="tb"></tbody></table></div>
+<details><summary>Respuestas modelo (docente)</summary><div class="scroll"><table>
+<tr><th>Criterio</th><th>Amazonía</th><th>Sierra</th></tr>
+<tr><td>Ubicación</td><td>Región oriental; unos 120.000 km² (≈43 % del territorio según el cuadernillo); 6 provincias; parte del hotspot amazónico con Perú, Colombia y Brasil.</td><td>Cordillera de los Andes; unos 800 km de norte a sur (del río Carchi al Macará); ancho de 100 a 200 km.</td></tr>
+<tr><td>Relieve</td><td>Alta Amazonía (600–2.300 m) y Llanura (190–400 m); suelos aluviales; alta densidad hídrica; cordilleras del Cóndor, Kutukú y Galeras.</td><td>Montañas, volcanes, nevados, páramos, valles y lagunas; pisos altitudinales.</td></tr>
+<tr><td>Clima</td><td>Húmedo tropical; 2.000–4.000 mm; 23–28 °C; humedad &gt; 85 %; sin estaciones marcadas.</td><td>Microclimas; 8–20 °C entre 1.500 y 3.000 m; lluvias bimodales (mar–abr y oct–nov).</td></tr>
+<tr><td>Ecosistemas</td><td>25 tipos: bosques siempreverdes, semideciduos piemontanos, inundables, sobre roca caliza y mesetas de arenisca.</td><td>Bosques montanos, páramos (desde unos 3.300 m) y valles interandinos; turberas; bosques de Polylepis.</td></tr>
+<tr><td>Especies</td><td>Tapir amazónico, manatí, mono araña, guacamayas, jaguar, delfín rosado, águila harpía, anaconda verde, orquídea zapatito.</td><td>Oso de anteojos, tapir andino, lobo de páramo, cóndor andino, colibríes, ranita marsupial de Quito, frailejón, aliso andino.</td></tr>
+<tr><td>Factores</td><td>Clima cálido y húmedo estable, agua abundante, suelos aluviales, alto endemismo, historia geológica lacustre.</td><td>Pisos altitudinales y microclimas; la cordillera como barrera que aísla especies y favorece especiación y endemismo.</td></tr></table></div></details></section>
+
+<section class="sec"><h2>2. Análisis crítico (3,0 pts)</h2>
+<p><b>¿Por qué una especie adaptada a la Amazonía podría tener dificultades para sobrevivir en los páramos de la Sierra?</b> Argumenta con temperatura, altitud y presión atmosférica, humedad, disponibilidad de alimento y adaptaciones fisiológicas o ecológicas.</p>
+<textarea id="a2" rows="9" placeholder="Escribe aquí su argumento como pareja…"></textarea>
+<div class="chips" id="c2"></div><div class="hint" id="w2"></div></section>
+
+
+
+<section class="sec"><h2>3. Reflexión de tres líneas (1,5 pts)</h2>
+<p>Escribe <b>exactamente tres líneas</b> (una idea por línea, presiona Enter entre ellas) sobre la importancia de conservar la biodiversidad de ambas regiones.</p>
+<textarea id="a4" rows="4"></textarea><div class="hint" id="w4"></div></section>
+
+<section class="sec"><h2>4. Respuesta final integradora (2,5 pts)</h2>
+<p><b>Con base en las pp. 15–37:</b> ¿cómo se identifican los niveles de biodiversidad y qué factores favorecen la riqueza biológica de un territorio?</p>
+<textarea id="a5" rows="9" placeholder="Menciona los niveles (genético, de especies y de ecosistemas) con evidencia, y los factores…"></textarea>
+<div class="chips" id="c5"></div></section>
+
+<section class="sec"><h2>5. Calificación y nota final (uso del docente)</h2>
+<div class="scroll"><table><tr><th>Criterio</th><th>Máximo</th><th>Puntaje</th></tr>
+<tr><td>Cuadro comparativo</td><td>3,0</td><td><input type="number" class="s" step="0.1" min="0" max="3"></td></tr>
+<tr><td>Análisis crítico</td><td>3,0</td><td><input type="number" class="s" step="0.1" min="0" max="3"></td></tr>
+<tr><td>Reflexión de tres líneas</td><td>1,5</td><td><input type="number" class="s" step="0.1" min="0" max="1.5"></td></tr>
+<tr><td>Respuesta final (niveles y factores)</td><td>2,5</td><td><input type="number" class="s" step="0.1" min="0" max="2.5"></td></tr>
+<tr><th>TOTAL</th><th>10,0</th><th id="tot">0,0</th></tr></table></div>
+<details><summary>Niveles de la rúbrica</summary><p class="hint">Excelente: 100 % del peso · Bueno: 80 % · Básico: 50 % · Inicial: 20 %. Cuadro: completo, preciso y con páginas citadas. Análisis: argumenta los cinco factores. Reflexión: exactamente tres líneas coherentes. Respuesta final: los tres niveles con evidencia y varios factores.</p></details>
+<div class="nota"><div id="fn" style="font-weight:700">Estudiantes: —</div><div>NOTA FINAL</div><big id="nf">0,0</big> / 10</div>
+<p style="margin-top:14px"><button class="btn" id="pdf">GUARDAR EN PDF</button> <button class="btn g" id="vr">VER RESULTADO PARA IMPRIMIR</button> <span id="pm" class="hint"></span></p></section>
+</main>
+<div id="rep" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+const ROWS=["Ubicación geográfica","Relieve","Condiciones climáticas","Tipos de ecosistemas","Ejemplos de especies","Factores que favorecen su biodiversidad"];
+$('#tb').innerHTML=ROWS.map((r,i)=>`<tr><td><b>${r}</b></td><td><textarea data-k="t${i}a" aria-label="${r} Amazonía"></textarea></td><td><textarea data-k="t${i}s" aria-label="${r} Sierra"></textarea></td></tr>`).join('');
+const IC={s:[["🏔️","Chimborazo","El volcán Chimborazo es el punto de la superficie terrestre más cercano al espacio (p. 24)."],["🦅","Cóndor","El cóndor andino es un ave carroñera de zonas montañosas, en peligro por pérdida de hábitat y envenenamiento (p. 26)."],["🐻","Oso de anteojos","Vive en bosques andinos y se alimenta sobre todo de frutas y plantas. No hiberna (pp. 26–27)."],["🌸","Orquídeas","Ecuador es conocido como el País de las Orquídeas por su gran diversidad (p. 24)."],["🐸","Ranita marsupial","La ranita marsupial de Quito muestra la alta especialización de la fauna de altura (p. 24)."],["🌾","Páramo","Los páramos se extienden desde los 3.300 m s. n. m.; sus turberas forman cuerpos de agua y capturan carbono (p. 25)."]],
+a:[["🌳","Selva","Abarca cerca del 43 % del territorio y tiene 25 tipos de ecosistemas según el cuadernillo (pp. 28–29)."],["🐆","Jaguar","Es el felino más grande de América y una especie bandera de la Amazonía (p. 30)."],["🐬","Delfín rosado","Mamífero fluvial único de la Amazonía, en peligro por contaminación, represas y pesca incidental (p. 30)."],["🦜","Guacamayas","Están entre las especies más emblemáticas de la región (p. 29)."],["🐍","Anaconda verde","Es la serpiente más grande de Sudamérica y habita ríos, lagunas y pantanos (p. 30)."],["🐝","Abeja sin aguijón","En la Amazonía ecuatoriana está el único Hospital de Abejas Sin Aguijón del mundo (p. 31)."]]};
+document.querySelectorAll('.ib').forEach(b=>{const k=b.dataset.f;b.innerHTML=IC[k].map((x,i)=>`<button data-i="${i}" aria-label="${x[1]}"><span>${x[0]}</span>${x[1]}</button>`).join('');b.onclick=e=>{const t=e.target.closest('button');if(!t)return;b.querySelectorAll('button').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#f'+k).textContent=IC[k][t.dataset.i][2]}});
+const FIELDS=['n1','n2','cur','fec','a2','a4','a5'];
+let S={};try{S=JSON.parse(localStorage.getItem('as1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('as1',JSON.stringify(S))}catch(e){}};
+const el=k=>document.querySelector('#'+k+',[data-k="'+k+'"]');
+const all=[...FIELDS,...ROWS.flatMap((r,i)=>['t'+i+'a','t'+i+'s']),'s0','s1','s2','s3'];
+document.querySelectorAll('input.s').forEach((x,i)=>x.dataset.k='s'+i);
+all.forEach(k=>{const e=el(k);if(!e)return;if(S[k]!=null)e.value=S[k];e.addEventListener('input',()=>{S[k]=e.value;save();upd()})});
+const CH2=[["Temperatura",/temperatur|frí|cálid|grados|°c/i],["Altitud y presión",/altitud|presi[oó]n|oxígeno|oxigeno|altura/i],["Humedad",/humed|lluvia|precipit/i],["Alimento",/aliment|comida|dieta|presa|recurso/i],["Adaptaciones",/adaptac|fisiol|pelaje|pelo|abrigo|respir/i]];
+const CH5=[["Nivel genético",/gen[eé]tic/i],["Nivel de especies",/especies/i],["Nivel de ecosistemas",/ecosistem/i],["Factores (clima, relieve, ubicación)",/factor|clima|relieve|ubicaci|altitud|microclima|barrera/i]];
+function chips(id,rules,txt){$(id).innerHTML=rules.map(r=>`<span class="chip ${r[1].test(txt)?'on':''}">${r[0]}</span>`).join('')}
+function upd(){
+ const n1=($('#n1').value.trim()||'(Estudiante 1)'),n2=($('#n2').value.trim()||'(Estudiante 2)');
+ const t=[...document.querySelectorAll('input.s')].reduce((a,i)=>{const m=parseFloat(i.max);let v=parseFloat(i.value)||0;if(v>m){v=m;i.value=m}return a+v},0);
+ const nota=t.toFixed(1).replace('.',',');
+ $('#tot').textContent=nota;$('#nf').textContent=nota;$('#tn').textContent=`Estudiantes: ${n1} y ${n2}`;$('#fn').textContent=`${n1} y ${n2}`;$('#tnota').textContent=`Nota: ${nota} / 10`;
+ chips('#c2',CH2,$('#a2').value);chips('#c5',CH5,$('#a5').value);
+ const w=$('#a2').value.trim().split(/\s+/).filter(Boolean).length;$('#w2').textContent=w+' palabras';
+ const ln=$('#a4').value.split('\n').filter(x=>x.trim()).length;$('#w4').innerHTML=ln==3?'<span class="ok">3 líneas ✔</span>':`<span class="bad">Debe tener exactamente 3 líneas (tienes ${ln}).</span>`;
+ return {n1,n2,nota,t}}
+upd();
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showRep(){const {n1,n2,nota}=upd();const cur=esc(($('#cur').value||'—')+'  ·  '+($('#fec').value||'—'));
+ const nm=['Cuadro comparativo (3,0)','Análisis crítico (3,0)','Reflexión de tres líneas (1,5)','Respuesta final (2,5)'];
+ const sc=[...document.querySelectorAll('input.s')].map((i,k)=>`<tr><td>${nm[k]}</td><td>${esc(i.value||'0')}</td></tr>`).join('');
+ $('#rep').innerHTML=`<div class="run"><b>Estudiantes:</b> ${esc(n1)} y ${esc(n2)} · ${cur} · <b>Nota final:</b> ${nota} / 10</div>
+ <div class="noprint"><button class="btn" onclick="try{window.print()}catch(e){}">IMPRIMIR / GUARDAR COMO PDF</button> <button class="btn g" onclick="document.getElementById('rep').style.display='none';scrollTo({top:0})">CERRAR</button><p class="hint">Si no se abre la ventana de impresión, usa Ctrl+P (o el menú del navegador → Imprimir) y elige <b>Guardar como PDF</b>.</p></div>
+ <h1 style="font-size:22px;color:#145A42">BIOEXPLORA · Amazonía y Sierra del Ecuador</h1>
+ <div class="hd"><b>Estudiante 1:</b> ${esc(n1)}<br><b>Estudiante 2:</b> ${esc(n2)}<br><b>Curso / Paralelo · Fecha:</b> ${cur}</div>
+ <h2>1. Cuadro comparativo</h2><table><tr><th>Criterio</th><th>Amazonía</th><th>Sierra</th></tr>${ROWS.map((r,i)=>`<tr><td><b>${r}</b></td><td class="pre">${esc(S['t'+i+'a'])}</td><td class="pre">${esc(S['t'+i+'s'])}</td></tr>`).join('')}</table>
+ <h2>2. Análisis crítico</h2><div class="pre">${esc($('#a2').value)||'(sin respuesta)'}</div>
+ <h2>3. Reflexión de tres líneas</h2><div class="pre">${esc($('#a4').value)||'(sin respuesta)'}</div>
+ <h2>4. Respuesta final integradora</h2><div class="pre">${esc($('#a5').value)||'(sin respuesta)'}</div>
+ <h2>5. Calificación</h2><table><tr><th>Criterio</th><th>Puntaje</th></tr>${sc}</table>
+ <div class="nb">${esc(n1)} y ${esc(n2)}<br>NOTA FINAL: ${nota} / 10</div>`;
+ $('#rep').style.display='block';$('#rep').scrollIntoView({behavior:'smooth'})}
+$('#vr').onclick=showRep;
+$('#pdf').onclick=async()=>{const m=$('#pm'),{n1,n2,nota}=upd();
+ if(!$('#n1').value.trim()||!$('#n2').value.trim()){m.innerHTML='<span class="bad">Escribe los nombres de ambos estudiantes antes de guardar.</span>';$('#n1').focus();return}
+ try{const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4'});let y=38;
+  const add=(tx,sz=11,b=false)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);d.setTextColor(23,59,89);d.splitTextToSize(tx||'(sin respuesta)',180).forEach(l=>{if(y>278){d.addPage();y=38}d.text(l,15,y);y+=sz*.45+1.7})};
+  const hd=t=>{y+=3;add(t,13,true)};
+  hd('0. Encabezado de trabajo en parejas');add('Estudiante 1: '+n1);add('Estudiante 2: '+n2);add('Curso / Paralelo: '+($('#cur').value||'—')+'    Fecha: '+($('#fec').value||'—'));
+  hd('1. Cuadro comparativo');ROWS.forEach((r,i)=>{add(r,11,true);add('Amazonía: '+(S['t'+i+'a']||''));add('Sierra: '+(S['t'+i+'s']||''))});
+  hd('2. Análisis crítico');add($('#a2').value);
+  hd('3. Reflexión de tres líneas');add($('#a4').value);
+  hd('4. Respuesta final integradora');add($('#a5').value);
+  hd('5. Calificación');const nm=['Cuadro comparativo (3,0)','Análisis crítico (3,0)','Reflexión de tres líneas (1,5)','Respuesta final (2,5)'];
+  document.querySelectorAll('input.s').forEach((i,k)=>add(nm[k]+': '+(i.value||'0')));
+  if(y>235){d.addPage();y=38}y+=4;d.setDrawColor(20,90,66);d.setLineWidth(1);d.roundedRect(15,y,180,30,3,3);d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(23,59,89);d.text(d.splitTextToSize('Estudiantes: '+n1+' y '+n2,170),20,y+8);d.setFontSize(22);d.setTextColor(32,168,121);d.text('NOTA FINAL: '+nota+' / 10',20,y+24);
+  const N=d.getNumberOfPages();for(let p=1;p<=N;p++){d.setPage(p);d.setFillColor(20,90,66);d.rect(0,0,210,28,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(11);d.text('BIOEXPLORA · Amazonía y Sierra del Ecuador',15,9);d.setFont('helvetica','normal');d.setFontSize(10);d.text(d.splitTextToSize('Estudiantes: '+n1+' y '+n2,140),15,16);d.text(($('#cur').value||'')+' '+($('#fec').value||''),15,24);d.setFont('helvetica','bold');d.text('Nota: '+nota+' / 10',160,16);d.setFont('helvetica','normal');d.text(p+' / '+N,185,24)}
+  const buf=d.output('arraybuffer');const dl=window.claude?await claude.use('downloads'):null;
+  const fn='Actividad_'+n1.split(' ')[0].replace(/[^A-Za-z0-9]/g,'')+'_'+n2.split(' ')[0].replace(/[^A-Za-z0-9]/g,'')+'.pdf';
+  if(window.claude&&!dl){throw {code:'nodl'}}
+  if(dl){await dl.save({filename:fn,data:buf})}else{d.save(fn)}m.textContent='PDF listo.'}
+ catch(e){if(e&&e.code=='declined'){m.textContent='Descarga cancelada.';return}
+  showRep();m.innerHTML='<span class="bad">No se pudo descargar el PDF automáticamente.</span> Abajo está tu resultado: pulsa <b>Imprimir</b> (o Ctrl+P) y elige <b>Guardar como PDF</b>.'}};
+</script>
+</body>
+</html>
